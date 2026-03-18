@@ -1,0 +1,18 @@
+<!--<?xml version="1.0" encoding="utf-8"?>-->
+<!--<odoo>-->
+<!--    <record id="demo_subject_math" model="assignment.subject">-->
+<!--        <field name="name">Mathematics</field>-->
+<!--        <field name="code">MATH101</field>-->
+<!--    </record>-->
+
+<!--    <record id="demo_class_10a" model="assignment.class">-->
+<!--        <field name="name">Grade 10</field>-->
+<!--        <field name="section">A</field>-->
+<!--    </record>-->
+
+<!--    <record id="demo_student_john" model="assignment.student">-->
+<!--        <field name="partner_id" ref="base.partner_demo"/>-->
+<!--        <field name="class_id" ref="demo_class_10a"/>-->
+<!--        <field name="roll_number">101</field>-->
+<!--    </record>-->
+<!--</odoo>-->

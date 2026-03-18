@@ -1,0 +1,6 @@
+<record id="seq_property_reservation" model="ir.sequence">
+    <field name="name">Property Reservation</field>
+    <field name="code">property.reservation</field>
+    <field name="prefix">RES/</field>
+    <field name="padding">4</field>
+</record>

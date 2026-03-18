@@ -1,0 +1,39 @@
+<!--<?xml version="1.0" encoding="utf-8"?>-->
+<!--<odoo>-->
+<!--    <template id="portal_no_student" name="No Student Record">-->
+<!--        <t t-call="portal.portal_layout">-->
+<!--            <div class="alert alert-warning">-->
+<!--                You are not linked to a student record. Please contact your teacher.-->
+<!--            </div>-->
+<!--        </t>-->
+<!--    </template>-->
+
+<!--    <template id="portal_assignments" name="My Assignments">-->
+<!--        <t t-call="portal.portal_layout">-->
+<!--            <t t-set="title">My Assignments</t>-->
+<!--            <div class="container">-->
+<!--                <h1>My Assignments</h1>-->
+<!--                <t t-foreach="assignments" t-as="assignment">-->
+<!--                    <div class="card mt-3">-->
+<!--                        <div class="card-body">-->
+<!--                            <h5 class="card-title"><t t-esc="assignment.name"/></h5>-->
+<!--                            <p class="card-text">Subject: <t t-esc="assignment.subject_id.name"/></p>-->
+<!--                            <p class="card-text">Due: <t t-esc="assignment.due_date"/></p>-->
+<!--                            <p class="card-text">Status:-->
+<!--                                <t t-set="sub" t-value="submissions.filtered(lambda s: s.assignment_id == assignment)"/>-->
+<!--                                <t t-if="sub">-->
+<!--                                    <span class="badge badge-success">Submitted on <t t-esc="sub[0].submission_date"/></span>-->
+<!--                                    <t t-if="sub[0].grade">Grade: <t t-esc="sub[0].grade"/></t>-->
+<!--                                </t>-->
+<!--                                <t t-else="">-->
+<!--                                    <span class="badge badge-warning">Not submitted</span>-->
+<!--                                    <a t-attf-href="/my/assignments/submit/#{assignment.id}" class="btn btn-primary btn-sm ml-2">Submit</a>-->
+<!--                                </t>-->
+<!--                            </p>-->
+<!--                        </div>-->
+<!--                    </div>-->
+<!--                </t>-->
+<!--            </div>-->
+<!--        </t>-->
+<!--    </template>-->
+<!--</odoo>-->

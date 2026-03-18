@@ -1,0 +1,22 @@
+<!--<?xml version="1.0" encoding="utf-8"?>-->
+<!--<odoo>-->
+<!--    <record id="view_assignment_pivot" model="ir.ui.view">-->
+<!--        <field name="name">assignment.assignment.pivot</field>-->
+<!--        <field name="model">assignment.assignment</field>-->
+<!--        <field name="arch" type="xml">-->
+<!--            <pivot string="Assignments Overview">-->
+<!--                <field name="subject_id" type="row"/>-->
+<!--                <field name="state" type="col"/>-->
+<!--                <field name="submission_count" type="measure"/>-->
+<!--                <field name="average_grade" type="measure"/>-->
+<!--            </pivot>-->
+<!--        </field>-->
+<!--    </record>-->
+
+<!--    <record id="action_dashboard_view" model="ir.actions.act_window">-->
+<!--        <field name="name">Dashboard</field>-->
+<!--        <field name="res_model">assignment.assignment</field>-->
+<!--        <field name="view_mode">pivot,graph</field>-->
+<!--        <field name="view_id" ref="view_assignment_pivot"/>-->
+<!--    </record>-->
+<!--</odoo>-->

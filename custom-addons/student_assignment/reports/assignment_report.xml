@@ -1,0 +1,44 @@
+<!--<?xml version="1.0" encoding="utf-8"?>-->
+<!--<odoo>-->
+<!--    <report-->
+<!--        id="report_assignment_submissions"-->
+<!--        model="assignment.assignment"-->
+<!--        string="Submission Report"-->
+<!--        report_type="qweb-pdf"-->
+<!--        name="advanced_assignment_management.report_submission_template"-->
+<!--        file="advanced_assignment_management.report_submission_template"-->
+<!--        print_report_name="'Submissions - %s' % (object.name)"-->
+<!--    />-->
+<!--    <template id="report_submission_template">-->
+<!--        <t t-call="web.html_container">-->
+<!--            <t t-foreach="docs" t-as="doc">-->
+<!--                <div class="page">-->
+<!--                    <h2><t t-esc="doc.name"/></h2>-->
+<!--                    <p>Subject: <t t-esc="doc.subject_id.name"/></p>-->
+<!--                    <p>Class: <t t-esc="doc.class_id.name"/></p>-->
+<!--                    <p>Due: <t t-esc="doc.due_date"/></p>-->
+<!--                    <table class="table table-bordered">-->
+<!--                        <thead>-->
+<!--                            <tr>-->
+<!--                                <th>Student</th>-->
+<!--                                <th>Submission Date</th>-->
+<!--                                <th>Grade</th>-->
+<!--                                <th>Feedback</th>-->
+<!--                            </tr>-->
+<!--                        </thead>-->
+<!--                        <tbody>-->
+<!--                            <t t-foreach="doc.submission_ids" t-as="sub">-->
+<!--                                <tr>-->
+<!--                                    <td><t t-esc="sub.student_id.partner_id.name"/></td>-->
+<!--                                    <td><t t-esc="sub.submission_date"/></td>-->
+<!--                                    <td><t t-esc="sub.grade"/></td>-->
+<!--                                    <td><t t-esc="sub.feedback"/></td>-->
+<!--                                </tr>-->
+<!--                            </t>-->
+<!--                        </tbody>-->
+<!--                    </table>-->
+<!--                </div>-->
+<!--            </t>-->
+<!--        </t>-->
+<!--    </template>-->
+<!--</odoo>-->

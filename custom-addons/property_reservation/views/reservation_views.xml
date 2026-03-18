@@ -1,0 +1,79 @@
+<odoo>
+
+    <!-- LIST VIEW -->
+    <record id="view_property_reservation_list" model="ir.ui.view">
+        <field name="name">property.reservation.list</field>
+        <field name="model">property.reservation</field>
+        <field name="arch" type="xml">
+
+            <list>
+                <field name="name"/>
+                <field name="customer_id"/>
+                <field name="unit_id"/>
+                <field name="reservation_date"/>
+                <field name="expiry_date"/>
+                <field name="reservation_fee"/>
+                <field name="state"/>
+            </list>
+
+        </field>
+    </record>
+
+
+    <!-- FORM VIEW -->
+    <record id="view_property_reservation_form" model="ir.ui.view">
+        <field name="name">property.reservation.form</field>
+        <field name="model">property.reservation</field>
+        <field name="arch" type="xml">
+
+            <form string="Property Reservation">
+                <sheet>
+
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="customer_id"/>
+                            <field name="unit_id"/>
+                        </group>
+
+                        <group>
+                            <field name="reservation_date"/>
+                            <field name="expiry_date"/>
+                            <field name="reservation_fee"/>
+                            <field name="state"/>
+                        </group>
+                    </group>
+
+                </sheet>
+            </form>
+
+        </field>
+    </record>
+
+
+    <!-- ACTION -->
+    <record id="action_property_reservation" model="ir.actions.act_window">
+        <field name="name">Reservations</field>
+        <field name="res_model">property.reservation</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+
+    <!-- ROOT MENU -->
+    <menuitem
+        id="menu_property_root"
+        name="Property Management"
+        sequence="10"
+    />
+
+
+    <!-- RESERVATION MENU -->
+    <menuitem
+        id="menu_property_reservation"
+        name="Reservations"
+        parent="menu_property_root"
+        action="action_property_reservation"
+        sequence="1"
+    />
+
+</odoo>

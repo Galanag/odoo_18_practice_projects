@@ -1,0 +1,231 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- File: student_assignment/views/views.xml -->
+<odoo>
+    <data>
+        <!-- ======================= -->
+        <!-- STUDENT VIEWS           -->
+        <!-- ======================= -->
+        <record id="view_student_tree" model="ir.ui.view">
+            <field name="name">student.student.tree</field>
+            <field name="model">student.student</field>
+            <field name="arch" type="xml">
+                <list string="Students">
+                    <field name="name"/>
+                    <field name="grade"/>
+                    <field name="section"/>
+                    <field name="email"/>
+                </list>
+            </field>
+        </record>
+
+        <!-- ======================= -->
+        <!-- ASSIGNMENT VIEWS        -->
+        <!-- ======================= -->
+        <record id="view_assignment_form" model="ir.ui.view">
+            <field name="name">student.assignment.form</field>
+            <field name="model">student.assignment</field>
+            <field name="arch" type="xml">
+                <form string="Assignment">
+                    <header>
+                        <button name="action_publish" string="Publish" type="object" invisible="state != 'draft'" class="oe_highlight"/>
+                        <button name="action_close" string="Close" type="object" invisible="state != 'active'"/>
+                        <field name="state" widget="statusbar" statusbar_visible="draft,active,closed"/>
+                    </header>
+                    <sheet>
+                        <div class="oe_title">
+                            <h1><field name="name" placeholder="Assignment Title..."/></h1>
+                        </div>
+                        <group>
+                            <group>
+                                <field name="subject"/>
+                                <field name="due_date"/>
+                            </group>
+                            <group>
+                                <field name="total_marks"/>
+                            </group>
+                        </group>
+                        <notebook>
+                            <page string="Description">
+                                <field name="description" placeholder="Enter assignment details here..."/>
+                            </page>
+                            <page string="Submissions">
+                                <field name="submission_ids">
+                                    <list editable="bottom">
+                                        <field name="student_id"/>
+                                        <field name="submission_date"/>
+                                        <field name="state"/>
+                                        <field name="marks_obtained"/>
+                                    </list>
+                                </field>
+                            </page>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="view_assignment_tree" model="ir.ui.view">
+            <field name="name">student.assignment.tree</field>
+            <field name="model">student.assignment</field>
+            <field name="arch" type="xml">
+                <list string="Assignments">
+                    <field name="name"/>
+                    <field name="subject"/>
+                    <field name="due_date"/>
+                    <field name="total_marks"/>
+                    <field name="state" widget="badge"
+                           decoration-info="state == 'draft'"
+                           decoration-success="state == 'active'"
+                           decoration-muted="state == 'closed'"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="view_assignment_kanban" model="ir.ui.view">
+            <field name="name">student.assignment.kanban</field>
+            <field name="model">student.assignment</field>
+            <field name="arch" type="xml">
+                <kanban default_group_by="state">
+                    <field name="name"/>
+                    <field name="subject"/>
+                    <field name="due_date"/>
+                    <field name="state"/>
+                    <templates>
+                        <t t-name="kanban-box">
+                            <div class="oe_kanban_global_click oe_kanban_card">
+                                <div class="oe_kanban_details">
+                                    <strong class="o_kanban_record_title"><field name="name"/></strong>
+                                    <div class="o_kanban_tags_section">
+                                        <span class="badge rounded-pill text-bg-primary"><field name="subject"/></span>
+                                    </div>
+                                    <ul>
+                                        <li>Due: <field name="due_date"/></li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </t>
+                    </templates>
+                </kanban>
+            </field>
+        </record>
+
+        <!-- ======================= -->
+        <!-- SUBMISSION VIEWS        -->
+        <!-- ======================= -->
+        <record id="view_submission_tree" model="ir.ui.view">
+            <field name="name">student.submission.tree</field>
+            <field name="model">student.submission</field>
+            <field name="arch" type="xml">
+                <list string="Submissions">
+                    <field name="assignment_id"/>
+                    <field name="student_id"/>
+                    <field name="submission_date"/>
+                    <field name="marks_obtained"/>
+                    <field name="state" widget="badge"
+                           decoration-warning="state == 'pending'"
+                           decoration-info="state == 'submitted'"
+                           decoration-primary="state == 'reviewed'"
+                           decoration-success="state == 'graded'"
+                           decoration-danger="state == 'missing'"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="view_submission_form" model="ir.ui.view">
+            <field name="name">student.submission.form</field>
+            <field name="model">student.submission</field>
+            <field name="arch" type="xml">
+                <form string="Submission">
+                    <header>
+                        <button name="action_mark_submitted" string="Mark Submitted" type="object" invisible="state != 'pending'"/>
+                        <button name="action_mark_reviewed" string="Mark Reviewed" type="object" invisible="state != 'submitted'" class="oe_highlight"/>
+                        <button name="action_mark_graded" string="Mark Graded" type="object" invisible="state != 'reviewed'" class="oe_highlight"/>
+                        <button name="action_mark_missing" string="Flag Missing" type="object" invisible="state != 'pending'"/>
+                        <field name="state" widget="statusbar"/>
+                    </header>
+                    <sheet>
+                        <group>
+                            <group>
+                                <field name="assignment_id"/>
+                                <field name="student_id"/>
+                                <field name="submission_date"/>
+                            </group>
+                            <group>
+                                <field name="marks_obtained"/>
+                            </group>
+                        </group>
+                        <notebook>
+                            <page string="Feedback">
+                                <field name="feedback" placeholder="Provide feedback to the student here..."/>
+                            </page>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <!-- Reporting Pivot View -->
+        <record id="view_submission_pivot" model="ir.ui.view">
+            <field name="name">student.submission.pivot</field>
+            <field name="model">student.submission</field>
+            <field name="arch" type="xml">
+                <pivot string="Submissions Analysis">
+                    <field name="assignment_id" type="row"/>
+                    <field name="state" type="col"/>
+                    <field name="marks_obtained" type="measure"/>
+                </pivot>
+            </field>
+        </record>
+
+        <!-- ======================= -->
+        <!-- BULK SERVER ACTIONS     -->
+        <!-- ======================= -->
+        <record id="action_bulk_mark_reviewed" model="ir.actions.server">
+            <field name="name">Bulk: Mark as Reviewed</field>
+            <field name="model_id" ref="model_student_submission"/>
+            <field name="binding_model_id" ref="model_student_submission"/>
+            <field name="state">code</field>
+            <field name="code">
+                if records:
+                    records.action_mark_reviewed()
+            </field>
+        </record>
+
+        <record id="action_bulk_mark_graded" model="ir.actions.server">
+            <field name="name">Bulk: Mark as Graded</field>
+            <field name="model_id" ref="model_student_submission"/>
+            <field name="binding_model_id" ref="model_student_submission"/>
+            <field name="state">code</field>
+            <field name="code">
+                if records:
+                    records.action_mark_graded()
+            </field>
+        </record>
+
+        <!-- ======================= -->
+        <!-- ACTIONS AND MENUS       -->
+        <!-- ======================= -->
+        <record id="action_assignments" model="ir.actions.act_window">
+            <field name="name">Assignments</field>
+            <field name="res_model">student.assignment</field>
+            <field name="view_mode">kanban,list,form</field>
+        </record>
+
+        <record id="action_submissions" model="ir.actions.act_window">
+            <field name="name">Submissions</field>
+            <field name="res_model">student.submission</field>
+            <field name="view_mode">list,form,pivot</field>
+        </record>
+
+        <record id="action_students" model="ir.actions.act_window">
+            <field name="name">Students</field>
+            <field name="res_model">student.student</field>
+            <field name="view_mode">list,form</field>
+        </record>
+
+        <menuitem id="menu_assignment_root" name="Assignments" sequence="10"/>
+        <menuitem id="menu_assignments" name="Assignments" parent="menu_assignment_root" action="action_assignments" sequence="1"/>
+        <menuitem id="menu_submissions" name="Submissions" parent="menu_assignment_root" action="action_submissions" sequence="2"/>
+        <menuitem id="menu_students" name="Students" parent="menu_assignment_root" action="action_students" sequence="3"/>
+    </data>
+</odoo>

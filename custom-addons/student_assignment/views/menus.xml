@@ -1,0 +1,10 @@
+<!--<?xml version="1.0" encoding="utf-8"?>-->
+<!--<odoo>-->
+<!--    <menuitem id="menu_assignment_root" name="Assignments" sequence="10"/>-->
+<!--    <menuitem id="menu_dashboard" name="Dashboard" parent="menu_assignment_root" action="action_dashboard_view" sequence="5"/>-->
+<!--    <menuitem id="menu_assignments" name="All Assignments" parent="menu_assignment_root" action="action_assignment_list" sequence="10"/>-->
+<!--    <menuitem id="menu_submissions" name="Submissions" parent="menu_assignment_root" action="action_submission_list" sequence="20"/>-->
+<!--    <menuitem id="menu_subjects" name="Subjects" parent="menu_assignment_root" action="action_subject_list" sequence="30"/>-->
+<!--    <menuitem id="menu_classes" name="Classes" parent="menu_assignment_root" action="action_class_list" sequence="40"/>-->
+<!--    <menuitem id="menu_students" name="Students" parent="menu_assignment_root" action="action_student_list" sequence="50"/>-->
+<!--</odoo>-->

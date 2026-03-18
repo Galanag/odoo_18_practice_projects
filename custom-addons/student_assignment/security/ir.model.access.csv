@@ -1,0 +1,4 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_student_student,access.student.student,model_student_student,,1,1,1,1
+access_student_assignment,access.student.assignment,model_student_assignment,,1,1,1,1
+access_student_submission,access.student.submission,model_student_submission,,1,1,1,1

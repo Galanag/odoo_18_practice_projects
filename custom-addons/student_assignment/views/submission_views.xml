@@ -1,0 +1,49 @@
+<!--<?xml version="1.0" encoding="utf-8"?>-->
+<!--<odoo>-->
+<!--    &lt;!&ndash; List View &ndash;&gt;-->
+<!--    <record id="view_submission_tree" model="ir.ui.view">-->
+<!--        <field name="name">assignment.submission.tree</field>-->
+<!--        <field name="model">assignment.submission</field>-->
+<!--        <field name="arch" type="xml">-->
+<!--            <tree>-->
+<!--                <field name="assignment_id"/>-->
+<!--                <field name="student_id"/>-->
+<!--                <field name="submission_date"/>-->
+<!--                <field name="grade"/>-->
+<!--                <field name="state"/>-->
+<!--                <field name="is_late"/>-->
+<!--            </tree>-->
+<!--        </field>-->
+<!--    </record>-->
+
+<!--    &lt;!&ndash; Form View &ndash;&gt;-->
+<!--    <record id="view_submission_form" model="ir.ui.view">-->
+<!--        <field name="name">assignment.submission.form</field>-->
+<!--        <field name="model">assignment.submission</field>-->
+<!--        <field name="arch" type="xml">-->
+<!--            <form>-->
+<!--                <sheet>-->
+<!--                    <group>-->
+<!--                        <field name="assignment_id"/>-->
+<!--                        <field name="student_id"/>-->
+<!--                        <field name="submission_date"/>-->
+<!--                        <field name="grade"/>-->
+<!--                        <field name="state"/>-->
+<!--                        <field name="is_late"/>-->
+<!--                    </group>-->
+<!--                    <field name="comment"/>-->
+<!--                    <field name="feedback"/>-->
+<!--                    <field name="file" filename="file_name"/>-->
+<!--                    <field name="file_name" invisible="1"/>-->
+<!--                </sheet>-->
+<!--            </form>-->
+<!--        </field>-->
+<!--    </record>-->
+
+<!--    &lt;!&ndash; Action &ndash;&gt;-->
+<!--    <record id="action_submission_list" model="ir.actions.act_window">-->
+<!--        <field name="name">Submissions</field>-->
+<!--        <field name="res_model">assignment.submission</field>-->
+<!--        <field name="view_mode">tree,form</field>-->
+<!--    </record>-->
+<!--</odoo>-->
