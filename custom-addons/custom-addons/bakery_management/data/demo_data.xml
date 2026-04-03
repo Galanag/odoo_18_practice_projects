@@ -1,0 +1,59 @@
+<odoo>
+    <data noupdate="1">
+        <record id="demo_tax_standard" model="bakery.product.tax">
+    <field name="name">Standard VAT 20%</field>
+    <field name="rate">20</field>
+</record>
+<record id="demo_tax_reduced" model="bakery.product.tax">
+    <field name="name">Reduced VAT 10%</field>
+    <field name="rate">10</field>
+</record>
+<!-- Update products to use tax -->
+<record id="demo_product_croissant" model="bakery.product">
+    <field name="tax_id" ref="demo_tax_standard"/>
+</record>
+        <record id="demo_product_croissant" model="bakery.product">
+            <field name="name">Croissant</field>
+            <field name="price">2.50</field>
+            <field name="stock">50</field>
+        </record>
+        <record id="demo_product_baguette" model="bakery.product">
+            <field name="name">Baguette</field>
+            <field name="price">1.80</field>
+            <field name="stock">30</field>
+        </record>
+        <record id="demo_product_chocolate_cake" model="bakery.product">
+            <field name="name">Chocolate Cake</field>
+            <field name="price">15.00</field>
+            <field name="stock">5</field>
+        </record>
+
+        <record id="demo_order_1" model="bakery.order">
+            <field name="customer_name">Alice Johnson</field>
+            <field name="status">confirmed</field>
+        </record>
+        <record id="demo_order_line_1" model="bakery.order.line">
+            <field name="order_id" ref="demo_order_1"/>
+            <field name="product_id" ref="demo_product_croissant"/>
+            <field name="quantity">4</field>
+            <field name="unit_price">2.50</field>
+        </record>
+        <record id="demo_order_line_2" model="bakery.order.line">
+            <field name="order_id" ref="demo_order_1"/>
+            <field name="product_id" ref="demo_product_baguette"/>
+            <field name="quantity">2</field>
+            <field name="unit_price">1.80</field>
+        </record>
+
+        <record id="demo_order_2" model="bakery.order">
+            <field name="customer_name">Bob Smith</field>
+            <field name="status">draft</field>
+        </record>
+        <record id="demo_order_line_3" model="bakery.order.line">
+            <field name="order_id" ref="demo_order_2"/>
+            <field name="product_id" ref="demo_product_chocolate_cake"/>
+            <field name="quantity">1</field>
+            <field name="unit_price">15.00</field>
+        </record>
+    </data>
+</odoo>

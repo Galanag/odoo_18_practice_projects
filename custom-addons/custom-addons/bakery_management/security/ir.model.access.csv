@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_bakery_product_user,bakery.product.user,model_bakery_product,base.group_user,1,1,1,1
+access_bakery_order_user,bakery.order.user,model_bakery_order,base.group_user,1,1,1,1
+access_bakery_order_line_user,bakery.order.line.user,model_bakery_order_line,base.group_user,1,1,1,1
+access_bakery_product_tax_user,bakery.product.tax.user,model_bakery_product_tax,base.group_user,1,1,1,1

@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_bakery_product_list" model="ir.ui.view">
+        <field name="name">bakery.product.list</field>
+        <field name="model">bakery.product</field>
+        <field name="arch" type="xml">
+            <list string="Bakery Products">
+                <field name="name"/>
+                <field name="price"/>
+                <field name="stock"/>
+                <field name="availability" widget="boolean"/>
+                <field name="double_price"/>
+                <field name="tax_id"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_bakery_product_form" model="ir.ui.view">
+        <field name="name">bakery.product.form</field>
+        <field name="model">bakery.product</field>
+        <field name="arch" type="xml">
+            <form string="Bakery Product">
+                <header>
+                    <button name="action_show_expensive_products" type="object" string="Show Expensive Products" class="btn-primary"/>
+                    <button name="action_add_stock" type="object" string="Add 10 to Stock" class="btn-secondary"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="name"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="price"/>
+                            <field name="stock"/>
+                            <field name="tax_id"/>
+                        </group>
+                        <group>
+                            <field name="availability"/>
+                            <field name="double_price"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_bakery_product" model="ir.actions.act_window">
+        <field name="name">Bakery Products</field>
+        <field name="res_model">bakery.product</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p>Manage bakery products, prices, and stock.</p>
+        </field>
+    </record>
+
+    <menuitem id="menu_bakery_root" name="Bakery" sequence="10"/>
+    <menuitem id="menu_bakery_products" name="Products" parent="menu_bakery_root" action="action_bakery_product" sequence="10"/>
+</odoo>
